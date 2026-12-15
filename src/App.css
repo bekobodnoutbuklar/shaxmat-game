@@ -1,0 +1,180 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: #f7f7f7;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.app-header h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+.status {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  min-height: 24px;
+}
+
+.board-wrapper {
+  margin: 16px 0;
+  position: relative;
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 6px solid #5d4037;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  background: #5d4037;
+  padding: 6px;
+}
+
+.board-row {
+  display: flex;
+  align-items: center;
+}
+
+.rank-label {
+  width: 26px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.files-label {
+  display: flex;
+  margin-top: 4px;
+}
+
+.file-label {
+  width: 60px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.square {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.square.light {
+  background: #F0D9B5;
+}
+
+.square.dark {
+  background: #B58863;
+}
+
+.square.selected {
+  background: #769656 !important;
+}
+
+.square.legal {
+  background: #FFF9C4 !important;
+}
+
+.controls {
+  margin-top: 22px;
+  display: flex;
+  gap: 12px;
+}
+
+.controls button {
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #333;
+  background: #fff;
+  border-radius: 6px;
+}
+
+.controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.promotion-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 50;
+}
+
+.promotion-dialog {
+  background: #fff;
+  padding: 18px 24px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.promotion-dialog > div:first-child {
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.promotion-options {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.promotion-options button {
+  width: 56px;
+  height: 56px;
+  font-size: 32px;
+  cursor: pointer;
+  border: 1px solid #333;
+  background: #fff;
+  border-radius: 6px;
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 10px;
+  }
+  .square {
+    width: 44px;
+    height: 44px;
+    font-size: 26px;
+  }
+  .file-label,
+  .rank-label {
+    width: 44px;
+    font-size: 12px;
+  }
+  .board {
+    padding: 4px;
+    border-width: 4px;
+  }
+  .promotion-options button {
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+  }
+}
